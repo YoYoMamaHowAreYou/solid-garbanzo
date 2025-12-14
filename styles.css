@@ -1,0 +1,280 @@
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #0b1a2a, #050b14);
+  color: #e6eef7;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- AUTH SCREEN ---------- */
+#auth-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+#auth-screen h1 {
+  font-size: 3rem;
+}
+
+.subtitle {
+  opacity: 0.7;
+}
+
+#auth-screen input {
+  width: 260px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6eef7;
+}
+
+#auth-screen button {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #1e88e5;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#auth-screen button:hover {
+  background: #1565c0;
+}
+
+#auth-error {
+  color: #ff6b6b;
+  margin-top: 6px;
+}
+
+/* ---------- APP LAYOUT ---------- */
+.hidden {
+  display: none !important;
+}
+
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+}
+
+/* ---------- MAIN ---------- */
+main {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* ---------- CHAT PANEL ---------- */
+.panel {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel h3 {
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+/* Chat panel specifics */
+.chat {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding-right: 4px;
+}
+
+.message {
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.message .user {
+  font-weight: 600;
+  color: #1e88e5;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: #e6eef7;
+}
+
+.input-row button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #1e88e5;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.input-row button:hover {
+  background: #1565c0;
+}
+
+/* ---------- SIDE PANEL ---------- */
+.side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side .panel {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.side input, .side select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: #e6eef7;
+}
+
+.side button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #1e88e5;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+
+.side button:hover {
+  background: #1565c0;
+}
+
+/* Polls & Bottles */
+.poll, .bottle {
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: rgba(30,136,229,0.1);
+}
+
+.poll button {
+  margin: 4px 4px 0 0;
+  background: #1565c0;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.poll button:hover {
+  background: #0d47a1;
+}
+
+/* ---------- ADMIN PANEL ---------- */
+#adminPanel {
+  margin-top: 16px;
+  background: rgba(255,255,255,0.08);
+  padding: 12px;
+  border-radius: 14px;
+}
+
+#adminPanel button {
+  margin: 4px 4px 0 0;
+}
+
+button.danger {
+  background: #e53935;
+}
+
+button.danger:hover {
+  background: #b71c1c;
+}
+
+/* Scrollbar */
+#messages::-webkit-scrollbar,
+.side .panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+#messages::-webkit-scrollbar-thumb,
+.side .panel::-webkit-scrollbar-thumb {
+  background: rgba(30,136,229,0.4);
+  border-radius: 4px;
+}
+
+#messages::-webkit-scrollbar-track,
+.side .panel::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.02);
+}
+#adminAccess, #adminPanel {
+  background: rgba(30, 136, 229, 0.1);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+#adminPanel.hidden {
+  display: none;
+}
+
+#adminPanel button, #adminAccess button {
+  background: #1e88e5;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+
+#adminPanel button.danger {
+  background: #e53935;
+}
